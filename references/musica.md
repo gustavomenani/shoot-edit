@@ -1,5 +1,7 @@
 # Montar pelo que se ouve
 
+Repertório para consultar, não roteiro. Use o que ajudar a ideia da edit e ignore o resto.
+
 ## Combine a música com o material
 
 Veja a sequência sem trilha para entender onde ela ganha velocidade, cria expectativa e resolve a ação. Faça um teste com uma entrada, uma jogada rápida e uma reação em câmera lenta. Compare as opções em volume percebido semelhante. Observe se a letra combina com a cena, se a percussão deixa os hits distintos e se as pausas dão tempo para entender o resultado. Prefira uma passagem em que os movimentos já funcionem com poucos ajustes.

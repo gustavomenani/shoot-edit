@@ -1,6 +1,6 @@
 # As melhores tecnologias para a edit
 
-Pesquisa feita em 26/12/2026 nas páginas dos projetos. Isto envelhece: em cada edit, procure se saiu algo melhor e atualize este guia com o que confirmar. Escolha pela pesquisa e pela lógica, baixe o que faltar conforme os limites em [SKILL.md](../SKILL.md) e use de verdade. Citar sem usar não conta.
+Pesquisa feita em 26/12/2026 nas páginas dos projetos. Isto envelhece: em cada edit, procure se saiu algo melhor e atualize este guia com o que confirmar. Escolha pela pesquisa e pela lógica, baixe o que faltar conforme os limites em [SKILL.md](../SKILL.md) e use de verdade. Citar sem usar não conta. Nenhuma edit precisa de tudo daqui: a ideia escolhe a ferramenta.
 
 FFmpeg e RIFE já foram usados nas edits deste PC. O resto foi escolhido por pesquisa e ainda não rodou aqui, inclusive o que já está instalado: confira o primeiro resultado de cada um.
 
@@ -44,7 +44,7 @@ O PC tem GTX 1650 com 4 GB de vídeo, 16 GB de memória e processador de 12 thre
 
 ## Música e som
 
-A sincronia nasce aqui. Siga esta ordem:
+A sincronia nasce aqui. Um caminho que aproveita bem as ferramentas:
 
 1. **Batida e compasso.** [Beat This!](https://github.com/CPJKU/beat_this) com `final0`. Não apareceu modelo aberto que ganhe dele com folga para música gravada. Ele dá a grade, não o instante exato da pancada.
 2. **Separação.** O caminho mais curto é o [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) (`pip install "audio-separator[cpu]"`) com `--model_filename BS-Roformer-SW.ckpt`: ele baixa o modelo e entrega 6 partes. A alternativa é o SCNet XL IHF pelo [MSST](https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md), que na tabela de lá marca 11,58 na bateria, contra 10,88 do Demucs comum. Rode no processador: a placa é pequena e fica livre.

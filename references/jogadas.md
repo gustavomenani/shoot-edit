@@ -1,5 +1,7 @@
 # Dirigir uma sequência de gameplay
 
+Repertório para consultar, não roteiro. Use o que ajudar a ideia da edit e ignore o resto.
+
 ## Antes de montar
 
 Leia o pedido junto das revisões anteriores. Identifique o estilo, os momentos obrigatórios, o que foi rejeitado e a função da música. Quando houver uma versão favorita, use o mesmo trecho para comparar som, ritmo e movimento. Uma reclamação sobre uma rampa específica pede um ajuste localizado. Preserve a liberdade de variar entre jogadas.

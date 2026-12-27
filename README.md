@@ -32,7 +32,7 @@ O resto a IA baixa quando a edit precisar.
 
 | Caminho | Conteúdo |
 |---|---|
-| `SKILL.md` | Instruções principais e o rumo da edit |
+| `SKILL.md` | O pouco que é fixo e o repertório para criar |
 | `references/ferramentas.md` | Melhores tecnologias de cada etapa |
 | `references/musica.md` | Ritmo, acentos e montagem |
 | `references/jogadas.md` | Como dirigir uma sequência de gameplay |
