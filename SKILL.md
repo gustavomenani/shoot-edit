@@ -39,6 +39,12 @@ Um caminho para não esquecer nada. A ordem ajuda; o que acontece em cada etapa 
 8. **Dar som.** Arma certa em cada tiro, encaixada na música.
 9. **Conferir e entregar.** Repasse completo, arquivo final e o que foi usado.
 
+## Resolução de trabalho
+
+**Durante o desenvolvimento, renderize sempre em 1080p.** Vale para prévias, trechos de teste, versões para o usuário avaliar e correções. O 4K entra só no render final, depois que ele aprovar a edit e se a entrega pedir 4K.
+
+Faça a resolução ser um único ajuste do projeto, com zoom, efeitos, textos e máscaras proporcionais a ela. Assim o final em 4K sai da mesma montagem, a partir dos clipes originais, e não ampliando o vídeo de 1080p. No 4K, confira de novo nitidez, grão, textos e bordas, que mudam com o tamanho.
+
 ## Preferências de montagem
 
 - Priorize a sincronia da montagem inteira. Em highlights, use o [guia de jogadas](references/jogadas.md) para dirigir a velocidade, os efeitos visuais, o som da kill e o slow motion como partes da mesma frase musical. Planeje também como uma jogada leva à próxima.

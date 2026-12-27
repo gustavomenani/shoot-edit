@@ -34,7 +34,7 @@ class Rd:
         for (e,_),w_ in zip(L,W): a+=s.arr(e).astype(np.uint16)*np.uint16(w_)
         return ((a+128)>>8).astype(np.uint8)
 yy,xx=np.mgrid[0:1080,0:1920]; r=np.sqrt(((xx-960)/1150)**2+((yy-540)/800)**2); VG=np.clip(1-.15*np.clip((r-.5)/.8,0,1)**1.7,0,1)
-S4=2; OW,OH=1920*S4,1080*S4; _v=np.asarray(Image.fromarray(VG.astype(np.float32)).resize((OW,OH),Image.BILINEAR)); VIG=Image.fromarray(np.repeat((_v*255+np.random.default_rng(1).random(_v.shape)).clip(0,255).astype(np.uint8)[...,None],3,2)); DN=np.random.default_rng(2).integers(-1,2,(OH+64,OW+64,1),dtype=np.int16); Yw=np.array([.2126,.7152,.0722])
+S4=int(os.environ.get('ESCALA','1')); OW,OH=1920*S4,1080*S4; _v=np.asarray(Image.fromarray(VG.astype(np.float32)).resize((OW,OH),Image.BILINEAR)); VIG=Image.fromarray(np.repeat((_v*255+np.random.default_rng(1).random(_v.shape)).clip(0,255).astype(np.uint8)[...,None],3,2)); DN=np.random.default_rng(2).integers(-1,2,(OH+64,OW+64,1),dtype=np.int16); Yw=np.array([.2126,.7152,.0722])
 def lut(m,col):                           # chill grade: soft light, matte contrast, calm colours, nothing clipped
     K=LK_; gam=np.clip(np.log(K['mid'])/np.log(np.clip(m,.06,.6)),.60,1.25)
     def f(R,G,B):

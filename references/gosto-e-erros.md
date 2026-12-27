@@ -10,7 +10,7 @@ Use para não repetir falhas e para entender o gosto. Não é receita: dentro di
 - Tela limpa: sem "5K", barrinhas ou título que ele não pediu. Os avisos do próprio jogo ficam.
 - Não gosta de ficar sem fazer nada na tela, nem de aceleração para esconder isso. Corte.
 - Na edit de CS2 pediu para borrar o contador de FPS e disse que não precisa borrar chat nem logs.
-- Nos últimos pedidos quis 4K com bitrate alto para o YouTube.
+- Durante o desenvolvimento, o vídeo é sempre renderizado em 1080p. Nos últimos pedidos quis a entrega final em 4K com bitrate alto para o YouTube.
 - Em ajuste pontual, mude só o que ele pediu.
 
 ## Erros que já aconteceram

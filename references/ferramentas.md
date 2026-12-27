@@ -40,7 +40,7 @@ O PC tem GTX 1650 com 4 GB de vídeo, 16 GB de memória e processador de 12 thre
 
 **Efeitos.** Zoom, luz, distorção de lente e transição ficam melhores em shader próprio, calculados em ponto flutuante e convertidos para 8 bits só no fim. Os filtros Vulkan do FFmpeg ajudam na velocidade. [Blender](https://www.blender.org/) serve para luz, partículas e câmera 3D. [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0, feito para agentes) e [Remotion](https://github.com/remotion-dev/remotion) (licença própria) servem para animação gráfica e texto, só quando a ideia pedir. O usuário costuma preferir a tela limpa.
 
-**4K.** Os clipes são 1080p. Amplie com Lanczos ou libplacebo e refaça zoom, luz e grão já em 4K. [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) e [FlashVSR+](https://github.com/OpenImagingLab/FlashVSR_Plus) recuperam mais detalhe, mas pesam demais para esta placa, podem inventar textura, e o usuário já achou exagero ampliar com IA.
+**4K.** Só no render final aprovado; até lá, trabalhe em 1080p. Os clipes são 1080p. Amplie com Lanczos ou libplacebo e refaça zoom, luz e grão já em 4K. [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) e [FlashVSR+](https://github.com/OpenImagingLab/FlashVSR_Plus) recuperam mais detalhe, mas pesam demais para esta placa, podem inventar textura, e o usuário já achou exagero ampliar com IA.
 
 ## Música e som
 
@@ -82,6 +82,7 @@ python "$HOME/.agents/skills/edits-shoot/scripts/camera_lenta.py" "clipe.mp4" 12
 ## Entrega
 
 - **YouTube.** A [página oficial](https://support.google.com/youtube/answer/1722171) pede MP4, H.264 High, BT.709, AAC a 48 kHz com 384 kbps, e sugere de 53 a 68 Mbps em 4K60, sem limite máximo. O usuário gosta de bitrate alto: as entregas em 4K ficaram entre 140 e 200 Mbps.
+- **Etapas.** Desenvolvimento sempre em 1080p. O 4K sai uma vez, no fim, com a edit aprovada.
 - **Codificador.** libx264 com CRF baixo para a versão final. NVENC para prévia ou quando o tempo pesar.
 - **Cor na exportação.** Quem gera quadros em RGB precisa dizer a matriz, senão o FFmpeg usa BT.601 e as cores mudam: `-vf "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`. Na leitura, clipe HD sem marca de cor também deve ser tratado como BT.709.
 - **Áudio.** `-b:a 384k -aac_tns 0 -aac_pns 0` evita o estalo que o AAC do FFmpeg já criou numa edit.

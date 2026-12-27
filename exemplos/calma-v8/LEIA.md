@@ -14,10 +14,12 @@ Cópia dos scripts reais, com caminhos e números daquele projeto. Não rodam di
 | Planejar | `plan6.py` → `plan.json` | Liga cada tiro a uma pancada, corta e desenha a velocidade |
 | Câmera lenta | `rife6.py` → `rm.json` | Interpola só os trechos abaixo da velocidade normal |
 | Som | `aud6.py` | Tiros, sala curta, mixagem e limitador |
-| Imagem | `ren8.py`, `run8.py` | Cor, câmera, textos protegidos, render 4K em partes e junção com o som |
+| Imagem | `ren8.py`, `run8.py` | Cor, câmera, textos protegidos, render em partes e junção com o som |
 | Conferir | `chk8.py`, `sheet6.py`, `seq.py`, `ct3.py` | Comparação com a versão anterior, folhas de kills e cortes, quadros em sequência e canto do chat |
 
 `clips.json`, `kills.json`, `shots.json`, `ammo.json`, `bt.npz` e `med.json` são os dados medidos. Faltam os arquivos grandes, como áudio, quadros e trechos renderizados, e o `chat.npz`, que era opcional. Os scripts também procuram pastas do projeto antigo, como `../edit`, `../v2`, `../v4` e `../rife_dl`. Para câmera lenta nova, use `scripts/camera_lenta.py` no lugar de `rife6.py`.
+
+`run8.py` renderiza em 1080p por padrão, em `c8_1080`. O 4K final sai com a variável de ambiente `ESCALA=2`, em `c8`. `chk8.py` confere o 4K.
 
 ## Extração usada nos clipes 1920x1080 do CS2
 
