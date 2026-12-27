@@ -10,7 +10,8 @@ import shutil
 import subprocess
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")
+for saida in (sys.stdout, sys.stderr):
+    saida.reconfigure(encoding="utf-8")
 CASA = os.path.expanduser("~")
 PACOTES = ("numpy", "av", "pillow", "soundfile", "scipy", "opencv-python", "opencv-python-headless", "librosa", "beat-this",
            "demucs", "audio-separator", "bs-roformer-infer", "pedalboard", "color-matcher", "torch", "onnxruntime", "sam-2", "sam2")
@@ -25,7 +26,8 @@ def cmd(*a):
 
 def achar_ffmpeg():
     exe = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
-    lugares = [os.path.join(os.environ.get("FFMPEG_DIR", ""), exe), shutil.which("ffmpeg") or "",
+    pasta = os.environ.get("FFMPEG_DIR")
+    lugares = [os.path.join(pasta, exe) if pasta else "", shutil.which("ffmpeg") or "",
                *glob.glob(f"{CASA}/Documents/LosslessCut*/resources/{exe}")]
     return next((p.replace("\\", "/") for p in lugares if p and os.path.isfile(p)), None)
 

@@ -1,4 +1,4 @@
-import sys,ren6 as R
+import sys,ren8 as R
 from PIL import Image,ImageDraw
 from concurrent.futures import ProcessPoolExecutor
 def g(L):

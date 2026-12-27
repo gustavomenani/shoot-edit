@@ -16,4 +16,4 @@ for p in sorted(glob.glob(W+'/x/*.pts')):
     for i in range(1,N-4):
         if cnt[i]!=cur and (cnt[i:i+4]==cnt[i]).all(): ev.append((round(float(t[i]),3),int(cnt[i]))); cur=cnt[i]
     dt=np.diff(t[:N])
-    print(n,open(f'{W}/x/{n}.st').read().strip(),'pts',len(t),'fr',len(k),sm,'dt max %.3f med %.4f n>20ms %d'%(dt.max(),np.median(dt),(dt>.02).sum())); print('   ',cnt[0],ev)
+    print(n,'pts',len(t),'fr',len(k),sm,'dt max %.3f med %.4f n>20ms %d'%(dt.max(),np.median(dt),(dt>.02).sum())); print('   ',cnt[0],ev)

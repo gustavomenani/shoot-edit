@@ -16,7 +16,7 @@ Faça isto no começo de toda edit, sem esperar o usuário lembrar:
 1. Pense no melhor resultado possível para esta edit e em qual tecnologia chega lá. O que já está instalado não limita a escolha.
 2. Pesquise na web o que há de melhor hoje para isso: câmera lenta, análise da música, separação de som, recorte, cor, efeitos, ampliação. Procure novidades além do [guia de ferramentas](references/ferramentas.md).
 3. **Baixe e instale o que for necessário para a melhor qualidade.** O usuário mandou fazer assim e não quer ser perguntado a cada ferramenta. Avise em uma linha o nome, a origem e o tamanho, e siga. Não troque por uma opção pior só porque ela já está no PC.
-4. Decida pela pesquisa e pela lógica. Não faça baterias de teste no PC do usuário: confira o resultado no próprio trecho da edit. Se a melhor não rodar aqui, tente em tamanho menor, por partes ou no processador antes de passar para a seguinte.
+4. Decida pela pesquisa e pela lógica. Não faça baterias de teste de ferramentas no PC do usuário; comparar prévias curtas da própria edit faz parte do trabalho. Confira o resultado no próprio trecho da edit. Se a melhor não rodar aqui, tente em tamanho menor, por partes ou no processador antes de passar para a seguinte.
 5. Na entrega, diga em uma linha o que usou e onde. Se faltou algo importante, diga o motivo.
 
 `python "$HOME/.agents/skills/edits-shoot/scripts/tecnologias.py"` mostra em segundos o que já existe, só para não baixar duas vezes. Os caminhos `scripts/`, `references/` e `exemplos/` partem da pasta desta skill, não da pasta dos clipes: use o caminho completo ao rodar.

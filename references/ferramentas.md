@@ -12,8 +12,8 @@ FFmpeg e RIFE já foram usados nas edits deste PC. O resto foi escolhido por pes
 | Câmera lenta | Quadros reais, depois RIFE | GIMM-VFI em trechos curtos |
 | Rastro de movimento | Subquadros do RIFE misturados no render | Blur (f0e) |
 | Batida e compasso | Beat This! | librosa e medição própria |
-| Separar bateria, voz e baixo | BS-RoFormer SW ou SCNet XL IHF | Demucs `htdemucs_ft` |
-| Separar bumbo e caixa | DrumSep MDX23C (jarredou) | Filtro por faixa de frequência |
+| Separar bateria, voz e baixo | BS-RoFormer SW ou SCNet XL IHF | Demucs `htdemucs_ft`, já instalado |
+| Separar bumbo e caixa | DrumSep MDX23C de 5 partes (jarredou) | DrumSep antigo do audio-separator, filtro de frequência |
 | Recortar boneco, arma ou céu | SAM 2.1 e MatAnyone 2 | EdgeTAM, máscara por cor |
 | Profundidade da cena | Video Depth Anything Small | Máscara desenhada por plano |
 | Cor | color-matcher, LUT 3D e libplacebo | Curvas por plano |
@@ -38,7 +38,7 @@ O PC tem GTX 1650 com 4 GB de vídeo, 16 GB de memória e processador de 12 thre
 
 **Cor.** Iguale os planos primeiro com [color-matcher](https://github.com/hahnec/color-matcher) (HM-MVGD-HM), depois aplique o clima com LUT 3D. Use [libplacebo](https://github.com/haasn/libplacebo) para conversão, redução de faixas e escala. Compare com o clipe cru. Confira matriz e níveis: BT.709, faixa limitada na saída.
 
-**Efeitos.** Zoom, luz, distorção de lente e transição ficam melhores em shader ou nos filtros Vulkan do FFmpeg, calculados em alta precisão. [Blender](https://www.blender.org/) serve para luz, partículas e câmera 3D. [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0, feito para agentes) e [Remotion](https://github.com/remotion-dev/remotion) (licença própria) servem para animação gráfica e texto, só quando a ideia pedir. O usuário costuma preferir a tela limpa.
+**Efeitos.** Zoom, luz, distorção de lente e transição ficam melhores em shader próprio, calculados em ponto flutuante e convertidos para 8 bits só no fim. Os filtros Vulkan do FFmpeg ajudam na velocidade. [Blender](https://www.blender.org/) serve para luz, partículas e câmera 3D. [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0, feito para agentes) e [Remotion](https://github.com/remotion-dev/remotion) (licença própria) servem para animação gráfica e texto, só quando a ideia pedir. O usuário costuma preferir a tela limpa.
 
 **4K.** Os clipes são 1080p. Amplie com Lanczos ou libplacebo e refaça zoom, luz e grão já em 4K. [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) e [FlashVSR+](https://github.com/OpenImagingLab/FlashVSR_Plus) recuperam mais detalhe, mas pesam demais para esta placa, podem inventar textura, e o usuário já achou exagero ampliar com IA.
 
@@ -47,15 +47,15 @@ O PC tem GTX 1650 com 4 GB de vídeo, 16 GB de memória e processador de 12 thre
 A sincronia nasce aqui. Siga esta ordem:
 
 1. **Batida e compasso.** [Beat This!](https://github.com/CPJKU/beat_this) com `final0`. Não apareceu modelo aberto que ganhe dele com folga para música gravada. Ele dá a grade, não o instante exato da pancada.
-2. **Separação.** [BS-RoFormer SW](https://github.com/openmirlab/bs-roformer-infer), de 6 partes, ou SCNet XL IHF pelo [MSST](https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md). Na mesma tabela de testes, a bateria do SCNet XL IHF marca 11,58 contra 10,88 do Demucs comum. O [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) facilita rodar vários modelos. Rode no processador: a placa é pequena e fica livre.
-3. **Bumbo e caixa.** Passe a bateria separada no DrumSep MDX23C do jarredou, na mesma página do MSST. Agora dá para escolher: kill na caixa, corte no bumbo, detalhe no chimbal.
+2. **Separação.** O caminho mais curto é o [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) (`pip install "audio-separator[cpu]"`) com `--model_filename BS-Roformer-SW.ckpt`: ele baixa o modelo e entrega 6 partes. A alternativa é o SCNet XL IHF pelo [MSST](https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md), que na tabela de lá marca 11,58 na bateria, contra 10,88 do Demucs comum. Rode no processador: a placa é pequena e fica livre.
+3. **Bumbo e caixa.** Passe a bateria separada no DrumSep MDX23C de 5 partes do jarredou (`drumsep_5stems_mdx23c_jarredou.ckpt`), pelo MSST. Na mesma tabela ele marca 11,53 na caixa e 16,66 no bumbo. O que vem no audio-separator é o anterior, com 9,79 e 14,54, e serve de reserva mais fácil. Agora dá para escolher: kill na caixa, corte no bumbo, detalhe no chimbal.
 4. **Instante exato.** Procure o começo de cada ataque no som separado com [librosa](https://github.com/librosa/librosa/releases) ou SciPy, em passos de 1 ms, e confirme na faixa original. A separação pode borrar o ataque.
 5. **Força.** Dê uma nota a cada pancada e ponha as kills nas fortes. Música ao vivo e funk fogem da grade: a pancada medida vale mais que a posição teórica.
-6. **Seções.** [All-In-One](https://github.com/mir-aidj/all-in-one) sugere refrão e viradas. A entrada e a saída da voz separada também mostram onde a música respira.
+6. **Seções.** Use a entrada e a saída da voz separada, a volta do bumbo e a mudança de energia. O [All-In-One](https://github.com/mir-aidj/all-in-one) sugere refrão e viradas, mas no Windows exige compilar o NATTEN: só vale se a música for difícil de dividir.
 
 Para mudar o andamento sem mudar o tom, use [Rubber Band](https://breakfastquay.com/rubberband/), já presente no FFmpeg. Para o som das armas caber na música, use [Pedalboard](https://github.com/spotify/pedalboard) ou FFmpeg: equalização, uma sala curta e espaço aberto só na faixa que disputa. Confira volume e pico verdadeiro com `ebur128`.
 
-As ferramentas de Python já instaladas (Beat This!, Demucs, librosa, SciPy, OpenCV e PyTorch de processador) ficam em `$HOME\tools\edit-ia`. Rode com `$HOME\tools\edit-ia\Scripts\python.exe`; o `python` comum não enxerga essas bibliotecas. O primeiro uso de cada modelo baixa os pesos. Instale as outras lá ou em ambiente próprio se houver conflito.
+As ferramentas de Python já instaladas (Beat This!, Demucs, librosa, SciPy, OpenCV e PyTorch de processador) ficam em `$HOME\tools\edit-ia`. Rode com `$HOME\tools\edit-ia\Scripts\python.exe`; o `python` comum não enxerga essas bibliotecas. O primeiro uso de cada modelo baixa os pesos. O audio-separator e o Demucs chamam o FFmpeg pelo nome, e aqui ele está fora do PATH. No mesmo comando em que for usá-los, rode antes `$env:PATH = "$HOME\Documents\LosslessCut-win-x64\resources;$env:PATH"`. Para o Beat This!, entregue a música em WAV. Instale as outras lá ou em ambiente próprio se houver conflito.
 
 ## RIFE neste PC
 
@@ -70,9 +70,12 @@ A mesma pasta, do [fork do TNTwise](https://github.com/TNTwise/rife-ncnn-vulkan/
 python "$HOME/.agents/skills/edits-shoot/scripts/camera_lenta.py" "clipe.mp4" 12.40 13.10 "pasta_nova" --vezes 4 --previa "previa.mp4"
 ```
 
-- Use `--vezes 4` até meia velocidade e `--vezes 8` abaixo disso. Em clipe de 60 FPS, interpole só o trecho lento.
+- Use `--vezes 4` até meia velocidade e `--vezes 8` abaixo disso. Em clipe e saída de 60 FPS, o passo fica regular em 0,25×, 0,5× e 0,75× com 4, e em múltiplos de 0,125× com 8. Fora disso, a escolha do quadro mais próximo pode engasgar. Interpole só o trecho lento.
+- Se o jogo rodou abaixo do FPS da gravação, o clipe traz quadros repetidos e a câmera lenta anda aos trancos. O script avisa; refaça com `--sem-repetidos`.
 - O arquivo `tempos.json` liga cada quadro ao tempo real do clipe. Os clipes gravados têm FPS variável.
-- Proteja placar, lista de kills, chat e textos com os pixels do quadro real. Confira se a máscara não abriu buraco em traçantes ou no raio da Zeus.
+- O script não protege a interface. No render, cole placar, lista de kills, chat e textos do quadro real por cima do quadro criado. A função `hud()` de [`ren8.py`](../exemplos/calma-v8/ren8.py) mostra um jeito.
+- Peça um pouco mais que o trecho usado: os últimos quadros da pasta só repetem o último quadro real.
+- Confira se a máscara não abriu buraco em traçantes ou no raio da Zeus.
 - Veja os quadros criados nos trechos que o script apontar e em giros de anti-aim. O aviso é só um indício; a falta dele não garante que está limpo.
 - O script para se houver jogo aberto, porque disputa a placa. Não peça para o usuário fechar o jogo: adiante o que não usa a placa e avise o que ficou esperando.
 
@@ -80,6 +83,7 @@ python "$HOME/.agents/skills/edits-shoot/scripts/camera_lenta.py" "clipe.mp4" 12
 
 - **YouTube.** A [página oficial](https://support.google.com/youtube/answer/1722171) pede MP4, H.264 High, BT.709, AAC a 48 kHz com 384 kbps, e sugere de 53 a 68 Mbps em 4K60, sem limite máximo. O usuário gosta de bitrate alto: as entregas em 4K ficaram entre 140 e 200 Mbps.
 - **Codificador.** libx264 com CRF baixo para a versão final. NVENC para prévia ou quando o tempo pesar.
+- **Cor na exportação.** Quem gera quadros em RGB precisa dizer a matriz, senão o FFmpeg usa BT.601 e as cores mudam: `-vf "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`. Na leitura, clipe HD sem marca de cor também deve ser tratado como BT.709.
 - **Áudio.** `-b:a 384k -aac_tns 0 -aac_pns 0` evita o estalo que o AAC do FFmpeg já criou numa edit.
 - **Render.** Prioridade baixa, em partes, poucos processos. Exporte sempre dos clipes originais ou de um master, nunca de uma versão já comprimida.
 - **Conferência.** ffprobe e [PyAV](https://github.com/PyAV-Org/PyAV/releases) para tempos e quadros, [PySceneDetect](https://www.scenedetect.com/cli/) para achar cortes em gravação longa. Depois, o [repasse](repasse.md).

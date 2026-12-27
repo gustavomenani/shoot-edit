@@ -1,13 +1,13 @@
 import sys,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image,ImageDraw
-import ren6 as R
+import ren8 as R
 OUT=sys.argv[1] if len(sys.argv)>1 else 'out.mp4'; KK=list(enumerate(R.pl['K'])); CC=list(enumerate(R.pl['cuts']))
 def f(p):
     rd=R.Rd(OUT); o=[];q=[]
     for i,k in KK[p*13:(p+1)*13]:
         t=Image.new('RGB',(400,116))
-        for j,d in enumerate((-2,-1,0,1,3)): a=Image.fromarray(rd.near((k['f']+d)/60)); t.paste(a.crop((1150,955,1310,1055)).resize((80,50)),(80*j,14)); t.paste(a.crop((800,430,1120,630)).resize((80,50)),(80*j,65))
+        for j,d in enumerate((-2,-1,0,1,3)): a=Image.fromarray(rd.near((k['f']+d)/60)).resize((1920,1080)); t.paste(a.crop((1150,955,1310,1055)).resize((80,50)),(80*j,14)); t.paste(a.crop((800,430,1120,630)).resize((80,50)),(80*j,65))
         ImageDraw.Draw(t).text((2,1),f"{i+1} {k['clip']}#{k['k']+1} f{k['f']}  -2 -1 [0] +1 +3",fill=(255,255,0)); o.append((i,t))
     return o
 def g(p):

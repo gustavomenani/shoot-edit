@@ -25,7 +25,7 @@ Use para não repetir falhas e para entender o gosto. Não é receita: dentro di
 | Boneco derretido na câmera lenta | Confira os quadros do RIFE um a um nos giros. Troque pelo quadro real ou corte. |
 | Câmera lenta engasgando | Em 0,4x a escolha do quadro repetia imagens. Prefira frações que caiam nos quadros criados ou use `--vezes 8`. |
 | Som de arma errada | Veja a arma na lista de kills. Todo tiro visível tem seu som, inclusive o segundo da Deagle. Sem headshot em toda kill. |
-| Cor estourada, depois cor pálida | Compare sempre com o clipe cru, lado a lado. Mantenha preto fundo, a cor do céu e os claros sem estourar. |
+| Cor estourada, depois cor pálida | Compare sempre com o clipe cru, lado a lado. Mantenha preto fundo, a cor do céu e os claros sem estourar. Confira também a matriz de cor da exportação, no [guia de ferramentas](ferramentas.md#entrega). |
 | Troca de céu comeu textos do jogo | Amplie a interface em cada plano e compare com o original. Recorte duro, sem névoa na borda. |
 | Estalo criado pelo AAC | Exporte com `-b:a 384k -aac_tns 0 -aac_pns 0` e compare o áudio final com a mixagem. |
 | Discord, console ou placar na tela | Olhe o começo e o fim de cada plano, não só o meio. |
