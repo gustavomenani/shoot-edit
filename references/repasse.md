@@ -28,11 +28,11 @@ Se a reprodução contínua não estiver disponível, cubra a duração por inte
 
 ## Teste técnico de cada arquivo
 
-Exemplo em PowerShell, com o FFmpeg deste PC, que não está no PATH. Substitua o caminho do vídeo. Se o ffprobe estiver indisponível, inspecione as trilhas pelo PyAV ou pelo relatório de entrada do FFmpeg. O exemplo supõe vídeo com uma faixa de áudio esperada. Ajuste os mapas e filtros para várias faixas ou vídeo intencionalmente mudo.
+Exemplo em PowerShell. Substitua o caminho do vídeo e a pasta do FFmpeg, que `scripts/tecnologias.py` mostra. Se o ffprobe estiver indisponível, inspecione as trilhas pelo PyAV ou pelo relatório de entrada do FFmpeg. O exemplo supõe vídeo com uma faixa de áudio esperada. Ajuste os mapas e filtros para várias faixas ou vídeo intencionalmente mudo.
 
 ```powershell
 $video = "C:\caminho\edit.mp4"
-$bin = "$HOME\Documents\LosslessCut-win-x64\resources"
+$bin = "C:\caminho\ffmpeg\bin"
 $ff = "$bin\ffmpeg.exe"
 if (Test-Path "$bin\ffprobe.exe") { & "$bin\ffprobe.exe" -v error -show_format -show_streams -of json $video }
 & $ff -hide_banner -nostats -xerror -i $video -map 0:v:0 -map 0:a:0 -vf "blackdetect=d=0.08:pix_th=0.10,freezedetect=n=-50dB:d=0.30" -af "silencedetect=noise=-50dB:d=0.30,ebur128=peak=true:framelog=verbose" -f null -

@@ -26,6 +26,10 @@ Escolha os momentos fortes da frase antes de encaixar as kills. Decida qual joga
 
 **Quebra ou retomada.** Verifique a frase anterior e a seguinte. Um trecho mais vazio pode sustentar uma câmera lenta. Se a energia despencar sem intenção, experimente outra passagem, uma cauda natural ou apoio rítmico discreto da própria faixa. Confira harmonia, fase e pulso. Evite dobrar o vocal ou cobrir uma pausa expressiva.
 
+## Achar o quadro do tiro
+
+No CS, a linha do killfeed aparece um pouco depois do tiro. Para acertar a batida no disparo, procure o quadro em que a munição cai ou o clarão da arma aparece, logo antes da kill. Zeus, faca e granada não mostram essa queda: marque pela imagem. Em clipe com FPS variável, use o tempo real de cada quadro, não o número dele dividido por 60.
+
 ## Curvas e imagem
 
 Trave os instantes decisivos. Desenhe a velocidade entre eles com entrada e saída graduais, mantendo o tempo da fonte crescente no movimento normal. Confira se a distância percorrida cabe entre as marcações. Ajuste o pico à intensidade da música, à distância da câmera e ao FPS disponível. Diminua aceleração e zoom em giros rápidos. Ao revisar um tranco, desative um efeito por vez para localizar a causa.

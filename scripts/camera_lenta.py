@@ -36,7 +36,7 @@ if jogos_abertos() and not a.mesmo_com_jogo:
 exe, modelos = achar_rife()
 if not exe or not modelos:
     sys.exit("RIFE não encontrado. Ver references/ferramentas.md.")
-modelo = a.modelo or ("rife-v4.6" if "rife-v4.6" in modelos else modelos[-1])  # 4.6 foi o melhor nos clipes do usuário
+modelo = a.modelo or ("rife-v4.6" if "rife-v4.6" in modelos else modelos[-1])  # ver "Usar o RIFE" em references/ferramentas.md
 if not os.path.isfile(a.clipe):
     sys.exit(f"Clipe não encontrado: {a.clipe}")
 if a.fim <= a.inicio:

@@ -36,10 +36,8 @@ O resto a IA baixa quando a edit precisar.
 | `references/ferramentas.md` | Melhores tecnologias de cada etapa |
 | `references/musica.md` | Ritmo, acentos e montagem |
 | `references/jogadas.md` | Como dirigir uma sequência de gameplay |
-| `references/gosto-e-erros.md` | Preferências do dono e erros que já aconteceram |
 | `references/repasse.md` | Conferência antes de entregar |
 | `scripts/tecnologias.py` | Mostra o que o PC já tem |
 | `scripts/camera_lenta.py` | Câmera lenta com RIFE |
-| `exemplos/calma-v8` | Scripts reais de uma edit pronta, para consulta |
 
-Os guias foram escritos para o PC e o gosto do dono. Adapte `gosto-e-erros.md` e a parte do PC em `ferramentas.md` ao seu caso.
+A skill não traz o gosto de ninguém. Diga na conversa o que você quer, mande referências e peça ajustes: é daí que a IA tira o estilo.
