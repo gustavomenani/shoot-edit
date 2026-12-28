@@ -4,7 +4,16 @@ Skill para agentes de IA editarem vídeos de gameplay e highlights no ritmo da m
 
 A criação é livre. O que ela exige é sincronia de verdade e a busca pela melhor tecnologia em cada etapa: RIFE na câmera lenta, separação de bumbo e caixa para marcar as kills, cor por plano e conferência do arquivo final.
 
-## Instalar
+## Escolha a versão
+
+| Versão | O que é | Para quem |
+|---|---|---|
+| **Completa** | A pasta toda, com guias e scripts. A IA pesquisa, baixa ferramentas como o RIFE e edita. | Quem usa um agente com acesso ao PC |
+| **Só instruções** | Um único arquivo, [`edits-shoot-puro.md`](edits-shoot-puro.md). Não baixa nem instala nada. | Quem quer colar em qualquer IA ou usar as ferramentas que já tem |
+
+Para usar a versão só de instruções, baixe o arquivo e anexe ou cole na conversa. Para usá-la como skill, salve como `SKILL.md` em uma pasta chamada `edits-shoot-puro` dentro da pasta de skills do seu agente.
+
+## Instalar a versão completa
 
 No PowerShell:
 
@@ -20,7 +29,7 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\edits-shoot" -Target "$H
 
 Se a pasta `.claude\skills` não existir, crie antes. Abra uma sessão nova na pasta dos clipes e chame `/edits-shoot` com a música e o que você quer.
 
-## Precisa de
+## A versão completa precisa de
 
 - Python 3.12 com `numpy`, `av` e `pillow`.
 - [FFmpeg](https://ffmpeg.org/download.html) no PATH ou na pasta indicada em `FFMPEG_DIR`.
@@ -32,6 +41,7 @@ O resto a IA baixa quando a edit precisar.
 
 | Caminho | Conteúdo |
 |---|---|
+| `edits-shoot-puro.md` | Versão só de instruções, em um arquivo |
 | `SKILL.md` | O pouco que é fixo e o repertório para criar |
 | `references/ferramentas.md` | Melhores tecnologias de cada etapa |
 | `references/musica.md` | Ritmo, acentos e montagem |
